@@ -29,7 +29,8 @@ Funcionalidades:
 - Telas privadas protegidas por `router.beforeEach` (inclusive ao digitar a URL).
 - CRUD completo de colmeias e de apiários em `v-data-table`, com formulário em diálogo, validação em português, confirmação antes de excluir e mensagens de sucesso/erro (`v-snackbar`).
 - Busca de colmeias com 3 filtros combináveis enviados à API: identificação, apiário e presença da rainha.
-- Página inicial com resumo (totais, mel da última safra, maiores produtoras e colmeias sem rainha).
+- Página inicial com resumo: totais, mel da última safra, ranking das maiores produtoras, ocupação de cada apiário e colmeias sem rainha.
+- Interface responsiva (menu lateral recolhe no celular) com identidade visual própria em SVG animado.
 - **API pública externa:** [ViaCEP](https://viacep.com.br) – no cadastro de apiário, ao digitar o CEP o endereço é preenchido automaticamente (com indicador de carregamento e tratamento de erro).
 
 Tecnologias: Vue 3 + Vite, Vue Router, Pinia, Vuetify e Axios no front-end; Node.js + Express, MySQL (`mysql2/promise`), JWT (`jsonwebtoken`) e `bcryptjs` no back-end.
@@ -65,6 +66,8 @@ Pré-requisitos: Node.js 20 ou superior e MySQL 8 (ou MariaDB).
 
 A API sobe em `http://localhost:3000` e o front-end em `http://localhost:5173`.
 Se mudar a porta da API (`PORT` em `backend/.env`), ajuste `VITE_API_URL` em `frontend/.env`.
+
+No Prompt de Comando do Windows, use `copy .env.example .env` no lugar de `cp .env.example .env`.
 
 ## Rotas da API
 
@@ -133,8 +136,11 @@ backend/
   schema.sql           criação do banco e dados de exemplo
 frontend/
   src/pages/           Login, Início, Colmeias, Apiários
-  src/components/      AppMenu, ColmeiaForm, ApiarioForm, ConfirmDialog
+  src/components/      AppMenu, PageHeader, ColmeiaForm, ApiarioForm, ConfirmDialog
+                       e os SVGs LogoApp, FundoFavos, IlustracaoColmeia
   src/stores/          auth (Pinia) e notificacao
   src/router/          rotas e guard beforeEach
   src/services/        api (Axios + interceptors) e viacep
+  src/utils/           formatação de datas, números e quilos
+  src/styles/          estilos globais e animações
 ```

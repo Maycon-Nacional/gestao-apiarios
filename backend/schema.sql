@@ -1,6 +1,10 @@
 -- Gestão de Apiários - FACET-SNP-310 (2026.2)
 -- Uso: mysql -u USUARIO -p < backend/schema.sql
 
+-- Garante que os acentos dos dados de exemplo sejam lidos como UTF-8,
+-- qualquer que seja a configuração padrão do cliente mysql.
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS gestao_apiarios
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
