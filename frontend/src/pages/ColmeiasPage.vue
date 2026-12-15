@@ -5,6 +5,7 @@ import api, { mensagemDeErro } from '@/services/api'
 import { formatarData, formatarKg } from '@/utils/formatos'
 import ColmeiaForm from '@/components/ColmeiaForm.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const notificacao = useNotificacaoStore()
 
@@ -147,16 +148,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-container>
-    <div class="d-flex flex-wrap align-center justify-space-between ga-2 mb-4">
-      <div>
-        <h1 class="text-h5">Colmeias</h1>
-        <p class="text-medium-emphasis mb-0">Cadastre e acompanhe cada colmeia dos seus apiários.</p>
-      </div>
-      <v-btn color="primary" prepend-icon="mdi-plus" @click="novaColmeia">Nova colmeia</v-btn>
-    </div>
+  <v-container class="pagina">
+    <PageHeader titulo="Colmeias" subtitulo="Cadastre e acompanhe cada colmeia dos seus apiários." icone="mdi-beehive-outline">
+      <template #acoes>
+        <v-btn color="primary" size="large" prepend-icon="mdi-plus" class="font-weight-bold" @click="novaColmeia">Nova colmeia</v-btn>
+      </template>
+    </PageHeader>
 
-    <v-card class="mb-4">
+    <v-card class="cartao anima-subir mb-4" style="--i: 1" flat>
       <v-card-text>
         <v-row dense align="center">
           <v-col cols="12" md="4">
@@ -202,7 +201,7 @@ onMounted(() => {
       </v-card-text>
     </v-card>
 
-    <v-card>
+    <v-card class="cartao anima-subir" style="--i: 2" flat>
       <v-data-table
         :headers="cabecalhos"
         :items="colmeias"
@@ -278,3 +277,9 @@ onMounted(() => {
     />
   </v-container>
 </template>
+
+<style scoped>
+.pagina {
+  max-width: 1280px;
+}
+</style>

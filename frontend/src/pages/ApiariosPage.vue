@@ -5,6 +5,7 @@ import api, { mensagemDeErro } from '@/services/api'
 import { formatarNumero } from '@/utils/formatos'
 import ApiarioForm from '@/components/ApiarioForm.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import PageHeader from '@/components/PageHeader.vue'
 
 const notificacao = useNotificacaoStore()
 
@@ -100,16 +101,14 @@ onMounted(carregarApiarios)
 </script>
 
 <template>
-  <v-container>
-    <div class="d-flex flex-wrap align-center justify-space-between ga-2 mb-4">
-      <div>
-        <h1 class="text-h5">Apiários</h1>
-        <p class="text-medium-emphasis mb-0">Locais onde as colmeias estão instaladas.</p>
-      </div>
-      <v-btn color="primary" prepend-icon="mdi-plus" @click="novoApiario">Novo apiário</v-btn>
-    </div>
+  <v-container class="pagina">
+    <PageHeader titulo="Apiários" subtitulo="Locais onde as colmeias estão instaladas." icone="mdi-map-marker-outline">
+      <template #acoes>
+        <v-btn color="primary" size="large" prepend-icon="mdi-plus" class="font-weight-bold" @click="novoApiario">Novo apiário</v-btn>
+      </template>
+    </PageHeader>
 
-    <v-card class="mb-4">
+    <v-card class="cartao anima-subir mb-4" style="--i: 1" flat>
       <v-card-text>
         <v-row dense>
           <v-col cols="12" md="5">
@@ -126,7 +125,7 @@ onMounted(carregarApiarios)
       </v-card-text>
     </v-card>
 
-    <v-card>
+    <v-card class="cartao anima-subir" style="--i: 2" flat>
       <v-data-table
         :headers="cabecalhos"
         :items="apiarios"
@@ -184,3 +183,9 @@ onMounted(carregarApiarios)
     />
   </v-container>
 </template>
+
+<style scoped>
+.pagina {
+  max-width: 1280px;
+}
+</style>

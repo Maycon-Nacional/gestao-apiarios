@@ -26,6 +26,16 @@ export default createVuetify({
           info: '#6D4C41',
         },
       },
+      // usado no menu lateral (fundo madeira, destaque âmbar)
+      melEscuro: {
+        dark: true,
+        colors: {
+          background: '#2A1C14',
+          surface: '#3B2A20',
+          primary: '#FFC107',
+          secondary: '#FFE9A8',
+        },
+      },
     },
   },
   defaults: {
@@ -35,5 +45,6 @@ export default createVuetify({
     VAutocomplete: { variant: 'outlined', density: 'comfortable', color: 'primary' },
     VCard: { rounded: 'lg' },
     VBtn: { rounded: 'lg' },
+    VChip: { rounded: 'lg' },
   },
 })

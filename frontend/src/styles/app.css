@@ -1,0 +1,96 @@
+/* Estilos globais: tipografia, animações e utilitários */
+:root {
+  --mel-claro: #fff8e7;
+  --mel: #ffc107;
+  --mel-forte: #f59e0b;
+  --mel-escuro: #b26a00;
+  --madeira: #3b2a20;
+  --madeira-clara: #5d4037;
+}
+
+html,
+body,
+.v-application,
+.v-application [class*='text-'] {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+}
+
+.titulo-forte {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Entrada suave dos blocos; use style="--i: 2" para escalonar */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anima-subir {
+  animation: subir 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Transição entre páginas */
+.pagina-enter-active,
+.pagina-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.pagina-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.pagina-leave-to {
+  opacity: 0;
+}
+
+/* Cartões: borda suave e leve elevação ao passar o mouse */
+.cartao {
+  border: 1px solid rgba(93, 64, 55, 0.1);
+  box-shadow: 0 1px 2px rgba(59, 42, 32, 0.04), 0 8px 24px -12px rgba(59, 42, 32, 0.18) !important;
+}
+.cartao--interativo {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cartao--interativo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 4px rgba(59, 42, 32, 0.06), 0 16px 32px -14px rgba(178, 106, 0, 0.45) !important;
+}
+
+/* Tabelas */
+.v-data-table thead th {
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em;
+  color: var(--madeira-clara) !important;
+  background: #fff3d6 !important;
+  white-space: nowrap;
+}
+.v-data-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .abelha-voando {
+    display: none;
+  }
+}
+
+/* coluna de ações: botões lado a lado */
+.v-data-table tbody td:last-child {
+  white-space: nowrap;
+}
