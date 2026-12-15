@@ -1,10 +1,14 @@
 import 'vuetify/styles'
 import '@mdi/font/css/materialdesignicons.css'
 import { createVuetify } from 'vuetify'
+import * as components from 'vuetify/components'
+import * as directives from 'vuetify/directives'
 import { pt } from 'vuetify/locale'
 
 // Paleta inspirada em mel, cera e madeira das caixas de abelha
 export default createVuetify({
+  components,
+  directives,
   locale: {
     locale: 'pt',
     messages: { pt },
