@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useAuthStore } from '@/stores/auth'
@@ -13,6 +13,10 @@ const notificacao = useNotificacaoStore()
 const { mobile } = useDisplay()
 
 const menuAberto = ref(!mobile.value)
+// Ao mudar entre tela grande e pequena, o menu abre (desktop) ou recolhe (celular)
+watch(mobile, (ehCelular) => {
+  menuAberto.value = !ehCelular
+})
 const telaPrivada = computed(() => auth.autenticado && !route.meta.publica)
 
 function sair() {
